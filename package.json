@@ -1,0 +1,28 @@
+{
+  "name": "botmux-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "build": "tsc --noEmit && esbuild src/main.tsx --bundle --minify --jsx=automatic --outdir=dist",
+    "demo": "node demo/build.mjs",
+    "demo:record": "node demo/record.mjs",
+    "start": "npm run build && node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:ui": "node test/browser.mjs"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "2.1.10",
+    "eventsource-parser": "3.1.1",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.15",
+    "@types/react-dom": "19.2.3",
+    "esbuild": "0.27.7",
+    "playwright": "1.65.2",
+    "typescript": "5.9.3"
+  }
+}
